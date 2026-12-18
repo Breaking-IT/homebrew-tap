@@ -1,0 +1,26 @@
+name: Test Homebrew installs
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Formula/**'
+      - 'Casks/**'
+      - '.github/workflows/test.yml'
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@master
+      - run: brew install breaking-it/tap/breaktest
+      - run: brew test breaking-it/tap/breaktest
+      - if: runner.os == 'macOS'
+        run: |
+          brew trust --cask breaking-it/tap/breaktest-studio
+          brew fetch --cask breaking-it/tap/breaktest-studio
