@@ -1,12 +1,15 @@
 name: Test Homebrew installs
 on:
   workflow_call:
+    inputs:
+      revision:
+        type: string
+        required: true
   workflow_dispatch:
   push:
     paths:
       - 'Formula/**'
       - 'Casks/**'
-      - '.github/workflows/test.yml'
 permissions:
   contents: read
 jobs:
@@ -21,6 +24,14 @@ jobs:
       - uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2
         with:
           stable: true
+      - name: Check out the published tap revision
+        if: inputs.revision != ''
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          cd "$(brew --repository breaking-it/tap)"
+          git fetch origin "$REVISION"
+          git checkout --detach "$REVISION"
       - run: brew install breaking-it/tap/breaktest
       - run: brew test --verbose breaking-it/tap/breaktest
       - if: runner.os == 'macOS'
