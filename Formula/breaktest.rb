@@ -32,6 +32,7 @@ class Breaktest < Formula
   end
 
   test do
+    assert_path_exists libexec/"runtime"
     assert_equal "bt #{version}", shell_output("#{bin}/bt --version").strip
     # Status returns 1 when optional Chromium has not been downloaded.
     status = JSON.parse(shell_output("#{bin}/bt browser status --no-probe --format json || test $? -eq 1"))
