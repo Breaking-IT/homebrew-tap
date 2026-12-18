@@ -24,9 +24,14 @@ Update with `brew upgrade --cask breaking-it/tap/breaktest-studio`.
 
 ## Releases
 
-[Sync BreakTest](../../actions/workflows/sync.yml) checks the latest stable GitHub release
+[Sync BreakTest](https://github.com/Breaking-IT/homebrew-tap/actions/workflows/sync.yml) checks the latest stable GitHub release
 hourly and can also be run manually. It checks all six package hashes against both
 SHA256SUMS.txt and GitHub asset digests before updating either package.
 A missing or inconsistent asset fails the run and leaves the previous version available.
 Edit the Ruby files under `templates/` and run `python3 update.py` with an authenticated
 GitHub CLI to regenerate locally.
+
+After publishing, the workflow tests the exact commit on macOS and Linux and fetches
+the Studio package on macOS. Run `python3 -B -m unittest` to test the generator offline.
+If the tap is inactive for 60 days, [GitHub pauses scheduled runs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows).
+Re-enable Sync BreakTest under Actions and use **Run workflow** to catch up.
