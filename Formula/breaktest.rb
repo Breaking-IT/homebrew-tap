@@ -33,7 +33,8 @@ class Breaktest < Formula
 
   test do
     assert_equal "bt #{version}", shell_output("#{bin}/bt --version").strip
-    status = JSON.parse(shell_output("#{bin}/bt browser status --no-probe --format json"))
+    # Status returns 1 when optional Chromium has not been downloaded.
+    status = JSON.parse(shell_output("#{bin}/bt browser status --no-probe --format json || test $? -eq 1"))
     assert_equal "bundled", status.dig("node", "source")
     assert_equal "bundled", status.dig("package", "source")
   end
