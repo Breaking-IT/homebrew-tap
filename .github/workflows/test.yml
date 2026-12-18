@@ -1,5 +1,6 @@
 name: Test Homebrew installs
 on:
+  workflow_call:
   workflow_dispatch:
   push:
     paths:
@@ -21,7 +22,7 @@ jobs:
         with:
           stable: true
       - run: brew install breaking-it/tap/breaktest
-      - run: brew test breaking-it/tap/breaktest
+      - run: brew test --verbose breaking-it/tap/breaktest
       - if: runner.os == 'macOS'
         run: |
           brew trust --cask breaking-it/tap/breaktest-studio
