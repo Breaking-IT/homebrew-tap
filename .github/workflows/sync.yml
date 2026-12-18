@@ -12,13 +12,17 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.publish.outputs.changed }}
     steps:
       - uses: actions/checkout@v6
+      - run: python3 -B -m unittest
       - name: Verify release checksums and render packages
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 update.py
       - name: Publish changes
+        id: publish
         run: |
           ruby -c Formula/breaktest.rb
           ruby -c Casks/breaktest-studio.rb
@@ -28,3 +32,10 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Update BreakTest to $(awk -F'"' '/^  version / {print $2}' Formula/breaktest.rb)"
           git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+  test:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/test.yml
+    permissions:
+      contents: read
