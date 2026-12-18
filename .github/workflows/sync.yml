@@ -1,0 +1,30 @@
+name: Sync BreakTest
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: write
+concurrency: breaktest-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify release checksums and render packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 update.py
+      - name: Publish changes
+        run: |
+          ruby -c Formula/breaktest.rb
+          ruby -c Casks/breaktest-studio.rb
+          git add Formula/breaktest.rb Casks/breaktest-studio.rb
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update BreakTest to $(awk -F'"' '/^  version / {print $2}' Formula/breaktest.rb)"
+          git push origin HEAD:main
