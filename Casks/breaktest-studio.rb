@@ -1,9 +1,9 @@
 cask "breaktest-studio" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.1.7"
-  sha256 arm:   "fdc12c6e6e6c45442b2fe7e32a0c05cb835014f19d2612d27e7940609e70ce5a",
-         intel: "b074f3ca0c41d5f82f47d990ace22c2633e8ddce76bbc22f4cf3b96f87c34b66"
+  version "0.1.8"
+  sha256 arm:   "8f0355d1b98465930574167b31ba62f8595279c4b2e7cc5b4f1cfb4ea73444f1",
+         intel: "0c3393128086fd3423833a3550c4fe744c67cc0d1ec4f2da5b552ae22d2fd85c"
 
   url "https://github.com/Breaking-IT/breaktest/releases/download/v#{version}/BreakTest-#{version}-macos-#{arch}.pkg"
   name "BreakTest Studio"

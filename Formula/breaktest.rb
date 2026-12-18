@@ -1,28 +1,28 @@
 class Breaktest < Formula
   desc "Run performance tests written in TypeScript"
   homepage "https://breaktest.io/"
-  version "0.1.7"
+  version "0.1.8"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
       url "https://github.com/Breaking-IT/breaktest/releases/download/v#{version}/bt-#{version}-macos-arm64.tar.gz"
-      sha256 "7071c70530952442de405560eef850091fd9ae9792729224916ea9b77e450704"
+      sha256 "94bf3cb102870239d479806b93c3ef8eb4cab25733d5cdcd3e60e97ddb1558b9"
     end
     on_intel do
       url "https://github.com/Breaking-IT/breaktest/releases/download/v#{version}/bt-#{version}-macos-x86_64.tar.gz"
-      sha256 "15ae0090af196094b71e187ea54f505140daa8a0030289552f454869f31d0ad8"
+      sha256 "a4e838e344005f3fb651547a794e633c38e440fc88d3a406fae8f0e292e99548"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/Breaking-IT/breaktest/releases/download/v#{version}/bt-#{version}-linux-arm64.tar.gz"
-      sha256 "4b71e6a65267ff98fcbcc8ba1eede3dc13ab6e239a1d52532fe378ccac9b2d1a"
+      sha256 "2cea627a20135d7de4ff5c327ad8fb81351d4c4a659fbe148ecc8e72a1fce51a"
     end
     on_intel do
       url "https://github.com/Breaking-IT/breaktest/releases/download/v#{version}/bt-#{version}-linux-x86_64.tar.gz"
-      sha256 "aaff15f750c77f090d66b0ff3c0b1d54132f5cc7fe08a0df734a2463aa7a3203"
+      sha256 "e209ce6addc19300f01c765059710bb297483c84a617892dc1f7862ed2f8322f"
     end
   end
 
